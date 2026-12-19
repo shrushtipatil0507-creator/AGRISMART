@@ -34,8 +34,12 @@ def load_class_names():
     return names
 
 
-def predict_disease(image):
-    """Predict one of the model's 10 supported tomato leaf categories."""
+def prepare_image(image):
+    """Return (RGB image, model-ready batch of shape (1, 224, 224, 3)).
+
+    Used by both the prediction and the Grad-CAM heatmap so they always see
+    exactly the same input.
+    """
     if image is None:
         raise ValueError("Please provide a leaf image.")
     try:
@@ -51,7 +55,12 @@ def predict_disease(image):
     except ImportError as exc:
         raise RuntimeError("TensorFlow is required for plant disease detection. Install requirements.txt.") from exc
     image_array = preprocess_input(image_array)
-    image_array = np.expand_dims(image_array, axis=0)
+    return image, np.expand_dims(image_array, axis=0)
+
+
+def predict_disease(image):
+    """Predict one of the model's 10 supported tomato leaf categories."""
+    _, image_array = prepare_image(image)
 
     model = load_disease_model()
     class_names = load_class_names()

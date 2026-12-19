@@ -16,6 +16,7 @@ contourpy==1.4.0
 cycler==0.12.1
 flatbuffers==26.12.11
 fonttools==4.69.1
+fpdf2==2.9.0
 gast==0.7.0
 google-pasta==0.2.0
 grpcio==1.86.1

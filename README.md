@@ -25,11 +25,21 @@ AgriSmart is an academic AI and Data Science prototype that combines tabular mac
 8. **Irrigation advisory:** Uses crop, crop stage, observed soil moisture and user-entered forecast rainfall to produce a conservative decision prompt. It does not calculate irrigation volume or an exact interval.
 9. **Tests:** Unit tests for crop prediction validation, advisory rules and weather risk rules.
 
+### New features
+10. **Top crop matches:** Shows up to three best-matching crops with the share of Random Forest trees voting for each, as a bar chart (`predict_crop_top_k` in `src/predict_crop.py`).
+11. **Grad-CAM heatmap:** Highlights the parts of the leaf image that most influenced the MobileNetV2 prediction, extending explainable AI from the crop model to the image model (`src/gradcam.py`).
+12. **Weather → irrigation link:** Getting a forecast fills the irrigation tab's expected-rainfall field with today's and tomorrow's forecast rain; the user can still change it (`forecast_rain_next_two_days` in `src/weather_service.py`).
+13. **PDF session report:** A Report tab downloads one PDF with every result from the session: crop inputs and matches, leaf prediction with its heatmap, weather table and flags, and both advisories (`src/report.py`).
+
+See `docs/NEW_FEATURES.md` for how each feature works.
+
 ## 2. Project structure
 
 ```text
 AGRISMART/
 ├── app.py                          # Streamlit dashboard
+├── .streamlit/config.toml          # dashboard theme (beige and green) and fonts
+├── static/fonts/                   # bundled Mukta and Zilla Slab fonts (SIL Open Font Licence)
 ├── requirements.txt                # main packages (edit this one)
 ├── requirements-lock.txt           # exact tested versions of every package (install this one)
 ├── inspect_dataset.py
@@ -39,7 +49,8 @@ AGRISMART/
 │   ├── raw/Crop_recommendation.csv
 │   └── processed/                  # X/y train-test splits
 ├── docs/
-│   └── PROJECT_PROGRESS_AND_FLOW.md
+│   ├── PROJECT_PROGRESS_AND_FLOW.md
+│   └── NEW_FEATURES.md             # how the new features work
 ├── models/
 │   ├── crop_recommendation_model.joblib
 │   ├── decision_tree.joblib
@@ -62,13 +73,17 @@ AGRISMART/
 │   ├── explain_model.py
 │   ├── predict_crop.py
 │   ├── predict_disease.py
+│   ├── gradcam.py                  # Grad-CAM heatmaps for the leaf model
 │   ├── weather_service.py
-│   └── advisory_rules.py
+│   ├── advisory_rules.py
+│   └── report.py                   # PDF session report
 ├── tests/
 │   ├── test_crop_prediction.py
 │   ├── test_disease_prediction.py
+│   ├── test_gradcam.py
 │   ├── test_advisory_rules.py
-│   └── test_weather_service.py
+│   ├── test_weather_service.py
+│   └── test_report.py
 └── reports/
     ├── eda/
     ├── evaluation/
@@ -110,11 +125,14 @@ Streamlit prints a local URL (normally `http://localhost:8501`). Open that URL i
 ## 4. Application flow
 
 1. Open **Overview** to review the scope and model metrics recorded in the supplied evaluation artifacts.
-2. Open **Crop Recommendation**, enter the seven values and submit. AgriSmart predicts one of the 22 crop classes and attempts to display a SHAP local explanation.
-3. Open **Plant Health**, upload a tomato leaf image (JPG/JPEG/PNG) and select Detect. The classifier returns one of its 10 supported categories and a model score.
-4. Open **Weather & Risk**, enter a town/city and retrieve current conditions and a five-day forecast. The app then displays configured screening flags.
-5. Open **Fertilizer Advisory**, enter soil-test nutrient ratings. The module explains cautious next steps without estimating a fertilizer dose.
-6. Open **Irrigation Advisory**, enter crop stage, observed soil moisture and expected rainfall to receive a conservative irrigation decision prompt.
+2. Open **Crop**, enter the seven values and submit. AgriSmart predicts one of the 22 crop classes, shows the top crop matches as a bar chart and attempts to display a SHAP local explanation.
+3. Open **Plant health**, upload a tomato leaf image (JPG/JPEG/PNG) and select **Check leaf**. The classifier returns one of its 10 supported categories and a model score, followed by a Grad-CAM heatmap of where the model looked.
+4. Open **Weather**, enter a town/city and retrieve current conditions and a five-day forecast. The app then displays configured screening flags and fills in the irrigation tab's expected rainfall.
+5. Open **Fertilizer**, enter soil-test nutrient ratings. The module explains cautious next steps without estimating a fertilizer dose.
+6. Open **Irrigation**, enter crop stage and observed soil moisture (expected rainfall is pre-filled from the forecast, if one was fetched) to receive a conservative irrigation decision prompt.
+7. Open **Report** and select **Download PDF report** to save every result from the session in one PDF.
+
+The sidebar shows which modules you have used so far in the session.
 
 ## 5. Run tests
 
@@ -170,8 +188,9 @@ The disease model supports only its ten listed tomato classes. The PlantVillage-
 1. Open-Meteo, *Weather Forecast API Documentation*: https://open-meteo.com/en/docs
 2. Open-Meteo, *Geocoding API Documentation*: https://open-meteo.com/en/docs/geocoding-api
 3. Press Information Bureau, Ministry of Chemicals and Fertilizers, *Government Promotes Balanced Use of Fertilizers and Sustainable Practices*, 24 March 2026: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2244397&lang=1&reg=3
-4. MobileNetV2: Sandler et al., *MobileNetV2: Inverted Residuals and Linear Bottlenecks*, CVPR 2018: https://arxiv.org/abs/1801.04381
-5. SHAP: Lundberg and Lee, *A Unified Approach to Interpreting Model Predictions*, NeurIPS 2017: https://arxiv.org/abs/1705.07874
+4. Grad-CAM: Selvaraju et al., *Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization*, ICCV 2017: https://arxiv.org/abs/1610.02391
+5. MobileNetV2: Sandler et al., *MobileNetV2: Inverted Residuals and Linear Bottlenecks*, CVPR 2018: https://arxiv.org/abs/1801.04381
+6. SHAP: Lundberg and Lee, *A Unified Approach to Interpreting Model Predictions*, NeurIPS 2017: https://arxiv.org/abs/1705.07874
 
 ## Academic project
 

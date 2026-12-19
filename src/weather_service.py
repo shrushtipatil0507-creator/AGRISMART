@@ -76,6 +76,19 @@ def get_weather_forecast(latitude: float, longitude: float, timezone: str = "aut
     return payload
 
 
+def forecast_rain_next_two_days(weather: dict[str, Any]) -> float | None:
+    """Total forecast rain (mm) for today and tomorrow, for the irrigation tab.
+
+    Returns None when the forecast has no usable rainfall values, so the
+    irrigation tab can leave the field for the user to fill in.
+    """
+    values = (weather.get("daily") or {}).get("precipitation_sum") or []
+    first_two = [v for v in values[:2] if isinstance(v, (int, float))]
+    if not first_two:
+        return None
+    return round(float(sum(first_two)), 1)
+
+
 def build_weather_risks(weather: dict[str, Any]) -> list[dict[str, str]]:
     """Create transparent screening flags, not crop-specific disease forecasts."""
     current = weather.get("current", {})

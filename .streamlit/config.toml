@@ -1,0 +1,63 @@
+# AgriSmart dashboard theme: a jute desk with a paper field notebook on it.
+# Fonts are bundled in static/fonts (SIL Open Font Licence) so the dashboard
+# looks the same without an internet connection.
+
+[server]
+enableStaticServing = true
+
+[theme]
+base = "light"
+primaryColor = "#24532F"
+backgroundColor = "#E9DBBC"
+secondaryBackgroundColor = "#F1E7CF"
+textColor = "#2F2A1E"
+borderColor = "#CDB98A"
+showWidgetBorder = true
+baseRadius = "0.5rem"
+buttonRadius = "0.45rem"
+linkColor = "#24532F"
+font = "Mukta, sans-serif"
+headingFont = "Zilla Slab, serif"
+baseFontSize = 17
+headingFontWeights = [700, 600, 600]
+greenColor = "#24532F"
+greenBackgroundColor = "#E3EAD3"
+orangeColor = "#8A5F14"
+orangeBackgroundColor = "#F4E3BE"
+blueColor = "#2D5672"
+blueBackgroundColor = "#E1E9EC"
+grayColor = "#6F6650"
+grayBackgroundColor = "#EAE1CB"
+dataframeHeaderBackgroundColor = "#E3EAD3"
+dataframeBorderColor = "#D8C79F"
+chartCategoricalColors = ["#24532F", "#7E9F45", "#B5822A", "#5E7F3A", "#A9B98A"]
+
+[[theme.fontFaces]]
+family = "Mukta"
+url = "app/static/fonts/Mukta-Regular.ttf"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Mukta"
+url = "app/static/fonts/Mukta-Medium.ttf"
+weight = 500
+
+[[theme.fontFaces]]
+family = "Mukta"
+url = "app/static/fonts/Mukta-SemiBold.ttf"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Zilla Slab"
+url = "app/static/fonts/ZillaSlab-SemiBold.ttf"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Zilla Slab"
+url = "app/static/fonts/ZillaSlab-Bold.ttf"
+weight = 700
+
+[theme.sidebar]
+backgroundColor = "#E1D1AC"
+secondaryBackgroundColor = "#F1E7CF"
+borderColor = "#CDB98A"
