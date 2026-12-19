@@ -30,8 +30,8 @@ AgriSmart is an academic AI and Data Science prototype that combines tabular mac
 ```text
 AGRISMART/
 ├── app.py                          # Streamlit dashboard
-├── requirements.txt
-├── requriments.txt                 # legacy filename retained for compatibility
+├── requirements.txt                # main packages (edit this one)
+├── requirements-lock.txt           # exact tested versions of every package (install this one)
 ├── inspect_dataset.py
 ├── test_disease_prediction.py      # quick manual check with sample_leaf.jpg
 ├── sample_leaf.jpg
@@ -79,7 +79,7 @@ AGRISMART/
 
 ## 3. Setup on Windows / VS Code
 
-Use the same Python version and dependency versions used to create the model artifacts where possible. The project README from the supplied archive recommends Python 3.12.
+Use Python 3.12. `requirements-lock.txt` pins every package, including Keras and other TensorFlow dependencies, to versions tested with the saved models, so installs stay the same over time. If you change `requirements.txt`, regenerate the lock file with the command at the top of `requirements-lock.txt`.
 
 Clone the repository and open PowerShell in its root folder:
 
@@ -89,7 +89,7 @@ cd AGRISMART
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-lock.txt
 ```
 
 If PowerShell blocks activation for the current terminal session, use:
@@ -161,7 +161,7 @@ The disease model supports only its ten listed tomato classes. The PlantVillage-
 ## 9. Known environment / verification notes
 
 - The supplied crop model was serialized with scikit-learn 1.9.1. Loading it under a different scikit-learn version can produce an `InconsistentVersionWarning`. Use the matching training environment when possible; do not ignore compatibility warnings in a production system.
-- TensorFlow and Streamlit were not installed in the isolated build environment used for the code checks in this continuation. The complete dashboard and `.keras` inference therefore require verification on the user's Windows environment after installing `requirements.txt`.
+- TensorFlow and Streamlit were not installed in the isolated build environment used for the code checks in this continuation. The complete dashboard and `.keras` inference therefore require verification on the user's Windows environment after installing `requirements-lock.txt`.
 - Weather data requires an internet connection.
 - The provisional 60% disease abstention threshold is not calibrated. It is a UI safeguard only.
 

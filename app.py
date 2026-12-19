@@ -202,6 +202,7 @@ with tabs[3]:
     st.write("Enter a town/city. The application uses Open-Meteo geocoding and forecast services.")
     location = st.text_input("Town or city", value="", placeholder="e.g. Kalaburagi", key="weather_location")
     if st.button("Get weather forecast", key="get_weather", use_container_width=True):
+        st.session_state.pop("agris_weather", None)
         try:
             with st.spinner("Finding location and retrieving forecast..."):
                 place = cached_geocode(location)
